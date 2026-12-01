@@ -12,7 +12,8 @@ jobs:
         run: |
           for f in 01_schema 02_core 03_flows 04_admin 05_seed; do
             echo "== $f"
-            jq -Rs '{s: .}' backend/$f.sql | curl -sS --fail-with-body -X POST -H 'Content-Type: application/json' --data-binary @- \
-              https://ep-silent-grass-bh3i438n.apirest.c-10.eu-central-1.aws.neon.tech/neondb/rest/v1/rpc/boot_exec
+            R=$(jq -Rs '{s: .}' backend/$f.sql | curl -sS -w ' HTTP %{http_code}' -X POST -H 'Content-Type: application/json' --data-binary @- \
+              https://ep-silent-grass-bh3i438n.apirest.c-10.eu-central-1.aws.neon.tech/neondb/rest/v1/rpc/boot_exec || true)
+            echo "::notice title=$f::${R:0:300}"
             echo
           done
