@@ -1,0 +1,20 @@
+name: Check live backend
+on:
+  push:
+  schedule:
+    - cron: '17 6 * * *'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the public API the way the app does
+        run: |
+          U=https://ep-silent-grass-bh3i438n.apirest.c-10.eu-central-1.aws.neon.tech/neondb/rest/v1/rpc/api
+          H="Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNwZWNpYWxpc3RzLTEifQ.eyJyb2xlIjoiYW5vbnltb3VzIiwic3ViIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwiaXNzIjoic3BlY2lhbGlzdHMtYXBwIiwiaWF0IjoxNzk2MTQ2NjQ3LCJleHAiOjIxMTE1MDY3MDd9.QJrW3GD4m1KQAIYSpKYiu8Fhhypl-sBk6xW5Qiy6WuolIS5774j4Rc9BkY7REw-BfaDqTCbICpyUYrBWLSjYQWP0nDNpujpmRCLQpmTmqQpwpvkmSXXFJP2pOTHXLtrl1e-_fm62fFwuTrgEekDclZLtHOzwO472gUpQNMa_Ea8nQW5ttd1pLMTMGLrb43HK6rIM3G93kjn0zYsnH2Dz3m2-fwNYWK34ieisO4YyXQQijnIwIBN50_lOo9mApFeVaDvNwDPHpDXuqhdI3VvDADCLkTDizFyz70BE5P1t7BxhxF8z1QU0pvFYcy-9iWhK6LS624uF-fnD57GzpqzSsg"
+          R=$(curl -sS -w ' HTTP %{http_code}' -X POST -H 'Content-Type: application/json' -H 'Origin: https://abdujr.github.io' -H "$H" -d '{"action":"pub_search","payload":{"category":"wedding"}}' $U)
+          echo "::notice title=search::${R:0:160} ... ${R: -9}"
+          C=$(curl -sS -D - -o /dev/null -X OPTIONS -H 'Origin: https://abdujr.github.io' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: authorization,content-type' $U | grep -i 'access-control-allow' | tr '\r\n' ' ')
+          echo "::notice title=cors::$C"
+          A=$(curl -sS -w ' HTTP %{http_code}' -X POST -H 'Content-Type: application/json' -H "$H" -d '{"action":"adm_dashboard"}' $U)
+          echo "::notice title=admin-without-login::${A:0:120}"
+          echo "$R" | grep -q 'HTTP 200' && echo "$R" | grep -q 'Dream Day'
