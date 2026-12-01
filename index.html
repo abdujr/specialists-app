@@ -67,7 +67,7 @@ details.more{margin-top:2px}details.more summary{list-style:none;text-align:cent
 [dir=rtl] .steps div:after{left:auto;right:-50%}[dir=rtl] .msg{border-radius:16px 16px 4px 16px}[dir=rtl] .msg.me{border-radius:16px 16px 16px 4px}
 </style></head><body><div id="app"></div><div id="toast"></div><div id="sheet"></div>
 <script>
-const API=(localStorage._api||'https://c--2d1c4ce7-eb39-4641-b4a8-271bc7449c63-prod.lovable.cloud')+'/rest/v1/rpc/api',KEY='sb_publishable_2i2ViyBZpczZk-zeJOfdWg_d8_Ia5Z5';
+const API=(localStorage._api||'https://ep-silent-grass-bh3i438n.apirest.c-10.eu-central-1.aws.neon.tech/neondb/rest/v1')+'/rpc/api',KEY='eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNwZWNpYWxpc3RzLTEifQ.eyJyb2xlIjoiYW5vbnltb3VzIiwic3ViIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwiaXNzIjoic3BlY2lhbGlzdHMtYXBwIiwiaWF0IjoxNzk2MTQ2NjQ3LCJleHAiOjIxMTE1MDY3MDd9.QJrW3GD4m1KQAIYSpKYiu8Fhhypl-sBk6xW5Qiy6WuolIS5774j4Rc9BkY7REw-BfaDqTCbICpyUYrBWLSjYQWP0nDNpujpmRCLQpmTmqQpwpvkmSXXFJP2pOTHXLtrl1e-_fm62fFwuTrgEekDclZLtHOzwO472gUpQNMa_Ea8nQW5ttd1pLMTMGLrb43HK6rIM3G93kjn0zYsnH2Dz3m2-fwNYWK34ieisO4YyXQQijnIwIBN50_lOo9mApFeVaDvNwDPHpDXuqhdI3VvDADCLkTDizFyz70BE5P1t7BxhxF8z1QU0pvFYcy-9iWhK6LS624uF-fnD57GzpqzSsg';
 const S={lang:localStorage.lang||((navigator.language||'').startsWith('ar')?'ar':'en'),token:localStorage.token||'',cfg:null,me:null,prov:null,tab:'home',stack:[],unread:0,chats:0};
 const $=s=>document.querySelector(s),L=(en,ar)=>S.lang=='ar'?(ar||en):en,N=o=>o?(S.lang=='ar'?(o.name_ar||o.ar):(o.name_en||o.en)):'';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -77,7 +77,7 @@ const ft=d=>new Date(d).toLocaleString(S.lang=='ar'?'ar-EG':'en-GB',{day:'numeri
 const cat=id=>S.cfg.categories.find(c=>c.id==id)||{};
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3800)}
 async function api(action,payload={}){
-  let r,j;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({action,token:S.token||null,payload})});j=await r.json()}
+  let r,j;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY},body:JSON.stringify({action,token:S.token||null,payload})});j=await r.json()}
   catch(e){throw new Error(L('No connection. Check your internet and try again.','مفيش اتصال. اتأكد من النت وجرب تاني.'))}
   let m=!r.ok?(j.message||'Error'):(j&&j.error)||null;
   if(m){if(m=='AUTH'){logout(1);m='Please log in|سجل دخول من فضلك'}const p=m.split('|');throw new Error(S.lang=='ar'?(p[1]||p[0]):p[0])}
