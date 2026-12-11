@@ -56,6 +56,11 @@ label{display:block;font-weight:500;font-size:13px;margin:14px 0 5px}#modal inpu
 #side{background:#1f5eff;border-right:0;color:#fff}#side .brand{color:#fff}#side .brand i{background:#fff;color:#1f5eff}#side .brand span,#side h4{color:#dbe5ff}
 #side a{color:#fff}#side a svg{color:#dbe5ff}#side a:hover{background:rgba(255,255,255,.14)}#side a.on{background:#fff;color:#1f5eff}#side a.on svg{color:var(--pri)}
 #side a b{background:#fff;color:#1f5eff}#side a.on b{background:#1f5eff;color:#fff}#side .foot{border-top-color:rgba(255,255,255,.28)}#side a:focus-visible{outline-color:#fff}
+/* compact sidebar: fits a 13" laptop without scrolling; still scrolls (bar hidden) on shorter screens */
+#side{padding:12px 10px 10px;scrollbar-width:none}#side::-webkit-scrollbar{display:none}
+.brand{padding:0 8px 8px}#side h4{margin:9px 8px 2px;font-size:11.5px}#side h4:first-of-type{display:none}
+#side a{padding:3px 8px;font-size:13px;line-height:20px;gap:9px}#side a svg{width:16px;height:16px}
+#side .foot{display:flex;gap:4px;padding-top:8px;margin-top:auto}#side .foot a{flex:1;white-space:nowrap;font-size:12.5px;gap:6px;padding:4px 6px}
 @media(max-width:900px){.dash{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){#side{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;gap:2px;padding:10px}.brand{width:100%;padding-bottom:8px}#side h4{display:none}#side .foot{margin:0;padding:0;border:0;display:flex}#main{margin:0;padding:18px 14px 60px}#modal>div{max-width:none}}
 </style></head><body><div id="root"></div><div id="modal" onclick="if(event.target==this)closeM()"><div id="mbody"></div></div><div id="toast"></div>
@@ -79,7 +84,7 @@ async function login(){try{const r=await fetch(API,{method:'POST',headers:{'Cont
   if(!r.ok||j.error)throw new Error((j.message||j.error).split('|')[0]);if(j.user.role!='admin')throw new Error('This account is not an admin');TOKEN=j.token;sessionStorage.adm=TOKEN;boot()}catch(e){$('#le').textContent=e.message}}
 function go(s,f){sec=s;F=f||{};show()}
 async function show(quiet){try{D=await api('adm_dashboard')}catch(e){return}
-  $('#side').innerHTML=`<div class="brand"><i>S</i><div>Specialists<span>Admin console</span></div></div>`+NAV.map(g=>`<h4>${g[0]}</h4>`+g[1].map(n=>`<a tabindex="0" class="${sec==n[0]?'on':''}" onclick="go('${n[0]}')">${ic(n[0])}${n[1]}${n[2]&&D[n[2]]?`<b>${D[n[2]]}</b>`:''}</a>`).join('')).join('')+`<div class="foot"><a tabindex="0" onclick="pw()">${ic('key')}Change password</a><a tabindex="0" onclick="TOKEN='';sessionStorage.removeItem('adm');boot()">${ic('out')}Log out</a></div>`;
+  $('#side').innerHTML=`<div class="brand"><i>S</i><div>Specialists<span>Admin console</span></div></div>`+NAV.map(g=>`<h4>${g[0]}</h4>`+g[1].map(n=>`<a tabindex="0" class="${sec==n[0]?'on':''}" onclick="go('${n[0]}')">${ic(n[0])}${n[1]}${n[2]&&D[n[2]]?`<b>${D[n[2]]}</b>`:''}</a>`).join('')).join('')+`<div class="foot"><a tabindex="0" onclick="pw()">${ic('key')}Password</a><a tabindex="0" onclick="TOKEN='';sessionStorage.removeItem('adm');boot()">${ic('out')}Log out</a></div>`;
   try{const y=window.scrollY;$('#main').innerHTML=await P[sec]();if(quiet)window.scrollTo(0,y)}catch(e){$('#main').innerHTML=`<p class="tag bad">${esc(e.message)}</p>`}}
 const filt=(k,opts)=>`<select onchange="F.${k}=this.value;show()"><option value="">All</option>${opts.map(o=>`<option ${F[k]==o?'selected':''}>${o}</option>`).join('')}</select>`,srch=()=>`<input placeholder="Search…" value="${esc(F.q||'')}" onchange="F.q=this.value;show()">`;
 const P={
