@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet"><title>Admin console — Specialists</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><title>Admin console — Specialists</title>
 <style>
-:root{--ink:#161f4d;--mut:#69719c;--bg:#f3f5fc;--pri:#25348f;--acc:#f4b82e;--line:#dde2f2;--ok:#17865a;--bad:#c9353f;--warn:#9a6a00;--soft:#e9edfb;--f:"Readex Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{--ink:#0d1321;--mut:#5b6475;--bg:#ffffff;--card:#fff;--pri:#1f5eff;--pri2:#1f4fd6;--acc:#e8efff;--line:#e3e6ec;--ok:#12805c;--bad:#c9353f;--warn:#8a5a00;--soft:#f4f5f7;--f:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}body{margin:0;font:400 14px/1.5 var(--f);color:var(--ink);background:var(--bg)}
 #side{position:fixed;top:0;bottom:0;left:0;width:232px;background:var(--ink);color:#fff;overflow:auto;padding:0 0 16px}
 #side:before{content:"";display:block;height:8px;background:repeating-linear-gradient(90deg,var(--acc) 0 18px,#c9353f 18px 36px,#fff 36px 54px,#17865a 54px 72px)}
-#side h1{font:700 20px/1.2 "Reem Kufi",var(--f);margin:18px 18px 14px;color:#fff}
+#side h1{font:700 20px/1.2 var(--f);margin:18px 18px 14px;color:#fff}
 #side a{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:1px 10px;padding:8px 10px;border-radius:9px;color:#c3c9ea;cursor:pointer;font-size:13.5px}
 #side a:hover{background:rgba(255,255,255,.08);color:#fff}#side a.on{background:var(--pri);color:#fff;font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
 #side b{background:var(--acc);color:var(--ink);border-radius:9px;padding:0 7px;font-size:11px;font-weight:700}
 #main{margin-left:232px;padding:26px 30px 70px;min-width:0;max-width:1320px}
-h2{margin:0 0 16px;font:700 23px/1.25 "Reem Kufi",var(--f)}h3{margin:24px 0 10px;font:600 14px var(--f);color:var(--mut)}
+h2{margin:0 0 16px;font:700 23px/1.25 var(--f)}h3{margin:24px 0 10px;font:600 14px var(--f);color:var(--mut)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px;margin-bottom:8px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px}.kpi div{font:700 22px/1.2 var(--f)}.kpi span{color:var(--mut);font-size:12.5px}
 .kpi.q{cursor:pointer;border-inline-start:4px solid var(--acc)}.kpi.q:hover{border-color:var(--pri);box-shadow:0 2px 10px rgba(37,52,143,.1)}
@@ -36,6 +36,17 @@ label{display:block;font-weight:600;font-size:12.5px;margin:12px 0 4px}
 .msg{padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--soft);margin:5px 0;max-width:80%;width:fit-content}.msg.provider{margin-left:auto;background:var(--pri);color:#fff;border-radius:14px 14px 4px 14px}.msg.provider .mut{color:#c3c9ea}
 .msg.system{max-width:100%;width:auto;text-align:center;font-size:12px;color:var(--mut);background:none}
 @media(max-width:760px){#side{position:static;width:auto;display:flex;flex-wrap:wrap;padding:0 4px 8px}#side:before{width:100%}#side h1{width:100%;margin:12px 10px 6px}#side a{margin:1px}#main{margin:0;padding:16px}}
+
+/* "Clear trust" theme */
+#side{background:var(--soft);color:var(--ink);border-right:1px solid var(--line)}#side:before{display:none}
+#side h1{font:600 17px/1.2 var(--f);color:var(--ink)}#side a{color:var(--mut)}#side a:hover{background:#fff;color:var(--ink)}
+#side a.on{background:#fff;color:var(--pri2);box-shadow:inset 0 0 0 1px var(--line)}#side b{background:var(--pri);color:#fff}
+h2{font:600 22px/1.25 var(--f);letter-spacing:-.01em}
+.kpi.q{border-inline-start:1px solid var(--line);box-shadow:inset 3px 0 0 var(--pri)}.kpi div{font-weight:600}
+.tag{border-radius:999px;background:var(--acc);color:var(--pri2)}
+#toast{border-inline-start:0}.login{border-top:1px solid var(--line)}
+.chart div:hover{background:var(--pri2)}th{background:var(--soft)}
+@media(max-width:760px){#side{border-right:0;border-bottom:1px solid var(--line)}}
 </style></head><body><div id="root"></div><div id="modal" onclick="if(event.target==this)closeM()"><div id="mbody"></div></div><div id="toast"></div>
 <script>
 const API=(localStorage._api||'https://ep-silent-grass-bh3i438n.apirest.c-10.eu-central-1.aws.neon.tech/neondb/rest/v1')+'/rpc/api',KEY='eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNwZWNpYWxpc3RzLTEifQ.eyJyb2xlIjoiYW5vbnltb3VzIiwic3ViIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwiaXNzIjoic3BlY2lhbGlzdHMtYXBwIiwiaWF0IjoxNzk2MTQ2NjQ3LCJleHAiOjIxMTE1MDY3MDd9.QJrW3GD4m1KQAIYSpKYiu8Fhhypl-sBk6xW5Qiy6WuolIS5774j4Rc9BkY7REw-BfaDqTCbICpyUYrBWLSjYQWP0nDNpujpmRCLQpmTmqQpwpvkmSXXFJP2pOTHXLtrl1e-_fm62fFwuTrgEekDclZLtHOzwO472gUpQNMa_Ea8nQW5ttd1pLMTMGLrb43HK6rIM3G93kjn0zYsnH2Dz3m2-fwNYWK34ieisO4YyXQQijnIwIBN50_lOo9mApFeVaDvNwDPHpDXuqhdI3VvDADCLkTDizFyz70BE5P1t7BxhxF8z1QU0pvFYcy-9iWhK6LS624uF-fnD57GzpqzSsg';
