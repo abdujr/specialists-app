@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><title>Specialists</title>
+<meta name="theme-color" content="#f3f5fc"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet"><title>Specialists</title>
 <style>
-:root{--ink:#0d1321;--mut:#5b6475;--bg:#ffffff;--card:#fff;--pri:#1f5eff;--pri2:#1f4fd6;--acc:#e8efff;--line:#e3e6ec;--ok:#12805c;--bad:#c9353f;--warn:#8a5a00;--soft:#f4f5f7;--f:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{--ink:#161f4d;--mut:#69719c;--bg:#f3f5fc;--card:#fff;--pri:#25348f;--pri2:#3a4bb8;--acc:#f4b82e;--line:#dde2f2;--ok:#17865a;--bad:#c9353f;--warn:#9a6a00;--soft:#e9edfb;--f:"Readex Pro","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--f)}
 #app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
 header{position:sticky;top:0;z-index:5;background:rgba(243,245,252,.94);backdrop-filter:blur(8px);padding:10px 16px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
-header h1{font:700 21px/1.2 var(--f);margin:0;flex:1;color:var(--pri);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1{font:700 21px/1.2 "Reem Kufi",var(--f);margin:0;flex:1;color:var(--pri);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header button{background:#fff;border:1px solid var(--line);color:var(--ink);font:600 13px var(--f);min-width:36px;height:36px;border-radius:18px;padding:0 9px;position:relative}
 main{flex:1;padding:16px 16px 96px}
 nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;background:#fff;border-top:1px solid var(--line);display:flex;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
@@ -28,7 +28,7 @@ h2{font:700 17px/1.3 var(--f);margin:22px 0 10px}h3{font:600 15.5px/1.35 var(--f
 .p0{--a:#25348f;--b:#3a4bb8}.p1{--a:#f4b82e;--b:#f8cf6a}.p2{--a:#c9353f;--b:#dc5a62}.p3{--a:#17865a;--b:#2fa377}.p4{--a:#161f4d;--b:#2b3672}.p5{--a:#e88a2a;--b:#f2a85a}
 .hero{background:var(--pri);color:#fff;border-radius:20px;padding:18px 16px 16px;margin-bottom:14px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,var(--acc) 0 18px,#c9353f 18px 36px,#fff 36px 54px,#17865a 54px 72px)}
-.hero h2{font:700 22px/1.25 var(--f);margin:10px 0 4px;color:#fff}.hero p{margin:0 0 12px;opacity:.86;font-size:13.5px}
+.hero h2{font:700 22px/1.25 "Reem Kufi",var(--f);margin:10px 0 4px;color:#fff}.hero p{margin:0 0 12px;opacity:.86;font-size:13.5px}
 .hero .row input{border:0}.hero .btn.s{background:var(--acc);color:var(--ink)}
 .seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;margin:18px 0 12px}.seg button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font:600 14px var(--f);color:var(--mut)}.seg button.on{background:#fff;color:var(--pri);box-shadow:0 1px 3px rgba(22,31,77,.12)}
 .how{display:flex;gap:8px;margin-bottom:6px}.how div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;line-height:1.35}.how b{display:block;color:var(--pri);font-size:17px}
@@ -43,7 +43,7 @@ h2{font:700 17px/1.3 var(--f);margin:22px 0 10px}h3{font:600 15.5px/1.35 var(--f
 input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:400 15px var(--f);background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pri2);outline-offset:1px}
 textarea{min-height:88px;resize:vertical}label{font-size:13px;font-weight:600;display:block;margin:12px 0 5px}
-.av{width:56px;height:56px;border-radius:8px;background:var(--pri);color:var(--acc);display:flex;align-items:center;justify-content:center;font:700 24px var(--f);flex:none;background-size:cover;background-position:center}
+.av{width:56px;height:56px;border-radius:8px;background:var(--pri);color:var(--acc);display:flex;align-items:center;justify-content:center;font:700 24px "Reem Kufi",var(--f);flex:none;background-size:cover;background-position:center}
 .note{background:var(--soft);border-radius:12px;padding:11px 13px;font-size:13px;margin-bottom:10px;border-inline-start:4px solid var(--pri)}.note.warn{background:#fdf1cf;border-color:var(--acc)}.note.bad{background:#fae3e4;border-color:var(--bad)}
 .sheet{position:fixed;inset:0;background:rgba(22,31,77,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet>div{background:var(--bg);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:10px 18px 24px;animation:up .22s ease-out}
@@ -65,27 +65,6 @@ textarea{min-height:88px;resize:vertical}label{font-size:13px;font-weight:600;di
 details.more{margin-top:2px}details.more summary{list-style:none;text-align:center;color:var(--mut);font-size:13.5px;font-weight:500;padding:10px}details.more summary::-webkit-details-marker{display:none}details.more .col{margin-top:4px}
 .price{font-weight:700;color:var(--pri);white-space:nowrap}
 [dir=rtl] .steps div:after{left:auto;right:-50%}[dir=rtl] .msg{border-radius:16px 16px 4px 16px}[dir=rtl] .msg.me{border-radius:16px 16px 16px 4px}
-
-/* "Clear trust" theme: white, one blue, quiet surfaces */
-header{background:rgba(255,255,255,.96)}header h1{font:600 18px/1.2 var(--f);letter-spacing:-.01em}
-nav button.on:before{display:none}
-.card{border-radius:12px;background:var(--soft)}.btn{border-radius:10px}.btn.s{border-radius:9px}.btn.alt{background:#fff}
-.btn.acc,.hero .btn.s{background:var(--pri);color:#fff}
-input,select,textarea{border-width:1px;border-radius:10px}
-h2{font:600 16px/1.3 var(--f)}
-.hero{background:none;color:var(--ink);padding:4px 0 0;border-radius:0;overflow:visible}.hero:before{display:none}
-.hero h2{font:600 26px/1.15 var(--f);letter-spacing:-.02em;color:var(--ink);margin:0 0 6px}.hero p{color:var(--mut);opacity:1}
-.hero .row input{border:1px solid var(--line);background:var(--soft)}
-.hero+.card,.hero .btn.acc{margin-top:0}
-.cat{border-radius:10px;background:#fff}.cat i{display:none}.cat span,.grid3 .cat span{padding:14px 12px;font-weight:500;font-size:14px}
-.seg{border-radius:10px}.seg button{border-radius:8px}.seg button.on{color:var(--ink)}
-.how div{background:var(--soft);border:0}
-.av{border-radius:10px;color:#fff;font:600 22px var(--f)}
-.tag{border-radius:999px;background:var(--acc);color:var(--pri2)}.tag.pro{background:var(--ink);color:#fff}
-.note{border-inline-start:0;border-radius:10px}.testbar{background:var(--soft);color:var(--mut)}
-.sheet>div{border-radius:16px 16px 0 0;background:#fff}.sheet{background:rgba(13,19,33,.5)}
-.steps div.done:before{box-shadow:0 0 0 3px var(--acc)}
-.pf img{border-radius:10px}.price{color:var(--ink)}.big{font-weight:600}
 </style></head><body><div id="app"></div><div id="toast"></div><div id="sheet"></div>
 <script>
 const API=(localStorage._api||'https://ep-silent-grass-bh3i438n.apirest.c-10.eu-central-1.aws.neon.tech/neondb/rest/v1')+'/rpc/api',KEY='eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNwZWNpYWxpc3RzLTEifQ.eyJyb2xlIjoiYW5vbnltb3VzIiwic3ViIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwiaXNzIjoic3BlY2lhbGlzdHMtYXBwIiwiaWF0IjoxNzk2MTQ2NjQ3LCJleHAiOjIxMTE1MDY3MDd9.QJrW3GD4m1KQAIYSpKYiu8Fhhypl-sBk6xW5Qiy6WuolIS5774j4Rc9BkY7REw-BfaDqTCbICpyUYrBWLSjYQWP0nDNpujpmRCLQpmTmqQpwpvkmSXXFJP2pOTHXLtrl1e-_fm62fFwuTrgEekDclZLtHOzwO472gUpQNMa_Ea8nQW5ttd1pLMTMGLrb43HK6rIM3G93kjn0zYsnH2Dz3m2-fwNYWK34ieisO4YyXQQijnIwIBN50_lOo9mApFeVaDvNwDPHpDXuqhdI3VvDADCLkTDizFyz70BE5P1t7BxhxF8z1QU0pvFYcy-9iWhK6LS624uF-fnD57GzpqzSsg';
